@@ -1,0 +1,31 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "vite",
+  "name": "prepflash",
+  "rewrites": [
+    { "source": "/api/generate", "destination": "/api/generate" },
+    { "source": "/api/analyze-resume", "destination": "/api/analyze-resume" },
+    { "source": "/api/mux/upload-url", "destination": "/api/mux/upload-url" },
+    { "source": "/api/tts", "destination": "/api/tts" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Authorization" }
+      ]
+    }
+  ],
+  "functions": {
+    "api/generate.js": { "maxDuration": 30 },
+    "api/analyze-resume.js": { "maxDuration": 30 },
+    "api/mux/upload-url.js": { "maxDuration": 10 },
+    "api/tts.js": { "maxDuration": 15 }
+  }
+}

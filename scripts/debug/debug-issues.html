@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PrepFlash - Debug Issues</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #2563eb;
+      margin-top: 0;
+    }
+    h2 {
+      color: #1e40af;
+      border-bottom: 2px solid #dbeafe;
+      padding-bottom: 8px;
+    }
+    .status {
+      padding: 12px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-weight: 600;
+    }
+    .success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .warning {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    .info {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      margin: 4px;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    .step {
+      margin: 16px 0;
+      padding-left: 24px;
+      border-left: 3px solid #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔧 PrepFlash Debug Tool</h1>
+    <p>This page helps diagnose and fix the two errors you're experiencing:</p>
+    <ol>
+      <li><strong>Gemini API 429 Error</strong> (Too Many Requests)</li>
+      <li><strong>Firebase Permissions Error</strong> (Missing or insufficient permissions)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>🤖 Issue 1: Gemini API Rate Limit</h2>
+    
+    <div class="error">
+      <strong>Error:</strong> POST .../gemini-2.0-flash:generateContent 429 (Too Many Requests)
+    </div>
+
+    <div class="step">
+      <h3>What This Means:</h3>
+      <p>You've exceeded the free tier limits for Gemini API:</p>
+      <ul>
+        <li><strong>15 requests per minute</strong></li>
+        <li><strong>1 million tokens per minute</strong></li>
+        <li><strong>1,500 requests per day</strong></li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>✅ Immediate Solutions (Choose One):</h3>
+      
+      <h4>Option A: Wait It Out ⏰</h4>
+      <div class="info">
+        <strong>Best for:</strong> Quick testing<br>
+        <strong>Action:</strong> Wait 60 seconds, then refresh your app
+      </div>
+
+      <h4>Option B: Get More API Keys 🔑 (FREE)</h4>
+      <div class="info">
+        <strong>Best for:</strong> Continued development<br>
+        <strong>Action:</strong>
+        <ol>
+          <li>Visit <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a></li>
+          <li>Click "Create API key"</li>
+          <li>Create 2-3 additional keys (each has separate rate limits)</li>
+          <li>I can help you implement automatic key rotation</li>
+        </ol>
+      </div>
+      <button onclick="window.open('https://aistudio.google.com/app/apikey', '_blank')">
+        Open Google AI Studio
+      </button>
+
+      <h4>Option C: Upgrade to Paid 💳</h4>
+      <div class="info">
+        <strong>Best for:</strong> Production use<br>
+        <strong>Limits:</strong> 2,000 RPM (vs 15), 4M TPM (vs 1M)<br>
+        <strong>Cost:</strong> ~$0.075 per 1M tokens (very cheap)<br>
+        <strong>Action:</strong>
+        <ol>
+          <li>Visit <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a></li>
+          <li>Enable Vertex AI API</li>
+          <li>Get a new API key</li>
+          <li>Update your <code>.env</code> file</li>
+        </ol>
+      </div>
+      <button onclick="window.open('https://console.cloud.google.com/', '_blank')">
+        Open Google Cloud
+      </button>
+    </div>
+
+    <div class="warning">
+      <strong>Note:</strong> Your app already has fallback models configured. It should automatically try other models when one hits the rate limit.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔥 Issue 2: Firebase Permissions Error</h2>
+    
+    <div class="error">
+      <strong>Error:</strong> FirebaseError: Missing or insufficient permissions
+    </div>
+
+    <div class="step">
+      <h3>What This Means:</h3>
+      <p>Your browser may be caching old Firestore rules, OR you're not authenticated.</p>
+    </div>
+
+    <div class="step">
+      <h3>✅ Solutions (Try in Order):</h3>
+
+      <div class="info">
+        <h4>1️⃣ Hard Refresh (FASTEST - Try This First!)</h4>
+        <p><strong>Mac:</strong> Press <code>Cmd + Shift + R</code></p>
+        <p><strong>Windows:</strong> Press <code>Ctrl + Shift + R</code></p>
+        <p>This clears cached Firestore rules and loads the new ones.</p>
+      </div>
+
+      <div class="info">
+        <h4>2️⃣ Test in Incognito/Private Window</h4>
+        <ol>
+          <li>Open a new Incognito/Private browser window</li>
+          <li>Go to <code>http://localhost:8081</code></li>
+          <li>Sign in again</li>
+          <li>Try adding a project</li>
+        </ol>
+        <p>If it works in Incognito, browser cache was the issue.</p>
+      </div>
+
+      <div class="info">
+        <h4>3️⃣ Clear Browser Data</h4>
+        <ol>
+          <li>Open DevTools (Press <code>F12</code>)</li>
+          <li>Go to <strong>Application</strong> tab</li>
+          <li>Click <strong>Clear storage</strong></li>
+          <li>Check all boxes</li>
+          <li>Click <strong>Clear site data</strong></li>
+          <li>Refresh and sign in again</li>
+        </ol>
+      </div>
+
+      <div class="info">
+        <h4>4️⃣ Verify Firebase Rules in Console</h4>
+        <button onclick="window.open('https://console.firebase.google.com/project/prepflashmain/firestore/rules', '_blank')">
+          Open Firebase Console
+        </button>
+        <p style="margin-top: 12px;">Check if the rules are published. Look for:</p>
+        <pre>match /workspaceProjects/{projectId} {
+  allow read: if request.auth != null; 
+  allow create: if request.auth != null 
+    && request.resource.data.userId == request.auth.uid;
+}</pre>
+        <p>If not there, click <strong>Publish</strong> in the console.</p>
+      </div>
+
+      <div class="info">
+        <h4>5️⃣ Re-deploy Rules from Terminal</h4>
+        <p>Run this command in your terminal:</p>
+        <pre>cd /Users/likhithmr/Desktop/PrepFlash-main
+npx firebase-tools deploy --only firestore:rules --project prepflashmain</pre>
+        <p>Wait 1-2 minutes after deployment for rules to propagate.</p>
+      </div>
+    </div>
+
+    <div class="warning">
+      <strong>90% of the time:</strong> A hard refresh (<code>Cmd+Shift+R</code>) or Incognito mode fixes this immediately!
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Quick Action Plan</h2>
+    
+    <div class="step">
+      <h3>For Gemini API Error:</h3>
+      <ol>
+        <li>✅ Wait 60 seconds</li>
+        <li>✅ Refresh your app</li>
+        <li>✅ If you keep hitting limits, get more API keys from Google AI Studio</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h3>For Firebase Permissions Error:</h3>
+      <ol>
+        <li>✅ Press <code>Cmd + Shift + R</code> (Mac) or <code>Ctrl + Shift + R</code> (Windows)</li>
+        <li>✅ OR open your app in an Incognito window</li>
+        <li>✅ Try adding a project again</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📞 Still Need Help?</h2>
+    <p>If the above solutions don't work, let me know and provide:</p>
+    <ul>
+      <li>Which solution you tried</li>
+      <li>The exact error message you're still seeing</li>
+      <li>Whether you're signed in to your app</li>
+    </ul>
+  </div>
+</body>
+</html>

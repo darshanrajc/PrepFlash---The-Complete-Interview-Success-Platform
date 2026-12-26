@@ -1,0 +1,98 @@
+{
+  "id": "session-1762448637724",
+  "startTime": "2025-11-06T17:03:57.724Z",
+  "endTime": "2025-11-06T17:03:57.726Z",
+  "jobDomain": "Software Development",
+  "questions": [
+    {
+      "id": "q1",
+      "questionText": "Tell me about yourself",
+      "answer": "I am a software engineer with 5 years...",
+      "feedback": {
+        "overallScore": 77,
+        "contentScore": 78,
+        "contentFeedback": "Auto-generated content feedback for q1",
+        "emotionalScore": 70,
+        "emotionalFeedback": "Auto emotional feedback for q1",
+        "voiceAnalysis": "Auto voice analysis for q1",
+        "fillerWordFeedback": "Used few fillers: um, like",
+        "paceScore": 80,
+        "clarityScore": 75,
+        "fluencyScore": 82,
+        "strengths": [
+          "Answered q1"
+        ],
+        "improvements": [
+          "Improve q1"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "questionText": "Explain a challenging bug you fixed",
+      "answer": "I once debugged a race condition...",
+      "feedback": {
+        "overallScore": 81,
+        "contentScore": 85,
+        "contentFeedback": "Auto-generated content feedback for q2",
+        "emotionalScore": 75,
+        "emotionalFeedback": "Auto emotional feedback for q2",
+        "voiceAnalysis": "Auto voice analysis for q2",
+        "fillerWordFeedback": "Minimal fillers: uh",
+        "paceScore": 78,
+        "clarityScore": 80,
+        "fluencyScore": 88,
+        "strengths": [
+          "Answered q2"
+        ],
+        "improvements": [
+          "Improve q2"
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "questionText": "How do you handle tight deadlines?",
+      "answer": "I prioritize tasks and communicate...",
+      "feedback": {
+        "overallScore": 69,
+        "contentScore": 72,
+        "contentFeedback": "Auto-generated content feedback for q3",
+        "emotionalScore": 68,
+        "emotionalFeedback": "Auto emotional feedback for q3",
+        "voiceAnalysis": "Auto voice analysis for q3",
+        "fillerWordFeedback": "Noticeable fillers: like, you know",
+        "paceScore": 70,
+        "clarityScore": 72,
+        "fluencyScore": 65,
+        "strengths": [
+          "Answered q3"
+        ],
+        "improvements": [
+          "Improve q3"
+        ]
+      }
+    }
+  ],
+  "cloudinaryRecordingId": null,
+  "recordingUrl": null,
+  "emotionData": [],
+  "overallFeedback": {
+    "overallScore": 76,
+    "summary": "Auto summary: Average content 78/100 over 3 questions.",
+    "contentAnalysis": "Auto content analysis.",
+    "emotionalAnalysis": "Auto emotional analysis.",
+    "voiceAnalysis": "Auto voice analysis.",
+    "fillerAnalysis": "Average fluency score: 78/100. Per-question notes:\nQ1: Used few fillers: um, like\nQ2: Minimal fillers: uh\nQ3: Noticeable fillers: like, you know",
+    "avgFluencyScore": 78,
+    "strengths": [
+      "Completed questions",
+      "Consistent engagement"
+    ],
+    "improvements": [
+      "Add more specific examples",
+      "Reduce filler words"
+    ],
+    "recommendations": "Practice with mock interviews and focus on the per-question improvements."
+  }
+}
